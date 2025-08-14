@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="site-title">PANGEA GROUP LTD - Natural Gemstones & Jewelry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .language-selector select {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .language-selector select option {
+            background: white;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23667eea;stop-opacity:1" /><stop offset="100%" style="stop-color:%23764ba2;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad1)"/></svg>');
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s both;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            max-width: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Gemstones Section */
+        .gemstones-section {
+            padding: 100px 0;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1s ease;
+        }
+
+        .gemstones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gemstone-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gemstone-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .gemstone-card:hover::before {
+            left: 100%;
+        }
+
+        .gemstone-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .gemstone-image {
+            width: clamp(150px, 30vw, 200px);
+            height: clamp(150px, 30vw, 200px);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Individual gemstone backgrounds */
+        .amethyst {
+            background-image: url('amethyststone.PNG');
+        }
+
+        .sapphire {
+            background-image: url('Sapphirestone.PNG');
+        }
+
+        .topaz {
+            background-image: url('Bluetopazstone.PNG');
+        }
+
+        .tourmaline {
+            background-image: url('Tormalinestone.PNG');
+        }
+
+        .peridot {
+            background-image: url('Peridotstone.PNG');
+        }
+
+        .citrine {
+            background-image: url('Citrinestone.PNG');
+        }
+
+        .gemstone-card h3 {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .gemstone-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            line-height: 1.6;
+        }
+
+        .learn-more {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .learn-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .product-image {
+            width: clamp(150px, 30vw, 200px);
+            height: clamp(150px, 30vw, 200px);
+            border-radius: 15px;
+            margin: 0 auto 1.5rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Individual product backgrounds */
+        .flower-earrings { background-image: url('Flower_earings.PNG'); }
+        .cross { background-image: url('Cross.PNG'); }
+        .heart-earrings { background-image: url('Heart_earings.PNG'); }
+        .f-ring { background-image: url('f_RING.PNG'); }
+        .silver-good-earring { background-image: url('Silvergood_EARRIN.PNG'); }
+        .silver-earring { background-image: url('Silver_earring.PNG'); }
+        .amethyst-strong-ring { background-image: url('amethyst_strong_ring.PNG'); }
+        .bluetopaz-ring { background-image: url('Bluetopaz_ring.PNG'); }
+        .mixed-ring { background-image: url('mixed_ring.PNG'); }
+        .ring { background-image: url('Ring.PNG'); }
+        .rings { background-image: url('Rings.PNG'); }
+        .bracelets { background-image: url('Bracelets.PNG'); }
+        .amethyst-rings { background-image: url('amethyst_rings.PNG'); }
+        .good-ring { background-image: url('Good ring.PNG'); }
+        .earring { background-image: url('Earring.PNG'); }
+        .earrings { background-image: url('Earrings.PNG'); }
+
+        .product-card h3 {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .product-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            line-height: 1.6;
+        }
+
+        .product-button {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-content p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .contact-card:hover::before {
+            left: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .contact-card .position {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-info strong {
+            color: #333;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-link {
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            margin-bottom: 2rem;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .language-selector {
+                top: 120px;
+                right: 10px;
+            }
+
+            .gemstones-grid, .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gemstone-card, .product-card, .contact-card {
+                padding: 1.5rem;
+            }
+
+            .hero {
+                padding: 0 10px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .language-selector {
+                right: 5px;
+                padding: 5px;
+            }
+
+            .language-selector select {
+                padding: 5px 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Tablet responsive */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .gemstones-grid, .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="rw">🇷🇼 Kinyarwanda</option>
+        </select>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">PANGEA GROUP LTD</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-lang-key="nav-home">Home</a></li>
+                <li><a href="#gemstones" data-lang-key="nav-gemstones">Gemstones</a></li>
+                <li><a href="#products" data-lang-key="nav-products">Products</a></li>
+                <li><a href="#about" data-lang-key="nav-about">About</a></li>
+                <li><a href="#contact" data-lang-key="nav-contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-lang-key="hero-title">Natural Gemstones & Fine Jewelry</h1>
+            <p data-lang-key="hero-subtitle">Discover the Earth's Most Precious Treasures & Handcrafted Jewelry</p>
+            <button class="cta-button" onclick="scrollToSection('gemstones')" data-lang-key="hero-button">Explore Our Collection</button>
+        </div>
+    </section>
+
+    <!-- Gemstones Section -->
+    <section id="gemstones" class="gemstones-section">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="gemstones-title">Our Precious Gemstones</h2>
+            <div class="gemstones-grid">
+                <div class="gemstone-card">
+                    <div class="gemstone-image amethyst"></div>
+                    <h3 data-lang-key="amethyst-title">Amethyst Stones</h3>
+                    <p data-lang-key="amethyst-desc">Known for their stunning purple hues and spiritual properties, our amethyst stones are carefully selected for their exceptional quality and beauty.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+                
+                <div class="gemstone-card">
+                    <div class="gemstone-image sapphire"></div>
+                    <h3 data-lang-key="sapphire-title">Sapphire Stones</h3>
+                    <p data-lang-key="sapphire-desc">Experience the royal elegance of our premium sapphire collection, featuring brilliant blue gems that symbolize wisdom and nobility.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+                
+                <div class="gemstone-card">
+                    <div class="gemstone-image topaz"></div>
+                    <h3 data-lang-key="topaz-title">Blue Topaz Stones</h3>
+                    <p data-lang-key="topaz-desc">Discover the serene beauty of our blue topaz stones, known for their crystal clarity and mesmerizing sky-blue coloration.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+                
+                <div class="gemstone-card">
+                    <div class="gemstone-image tourmaline"></div>
+                    <h3 data-lang-key="tourmaline-title">Tourmaline Stones</h3>
+                    <p data-lang-key="tourmaline-desc">Explore our diverse tourmaline collection, featuring an incredible spectrum of colors that showcase nature's artistic brilliance.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+                
+                <div class="gemstone-card">
+                    <div class="gemstone-image peridot"></div>
+                    <h3 data-lang-key="peridot-title">Peridot Stones</h3>
+                    <p data-lang-key="peridot-desc">Embrace the vibrant green energy of our peridot stones, known as the gem of the sun for their brilliant olive-green sparkle.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+                
+                <div class="gemstone-card">
+                    <div class="gemstone-image citrine"></div>
+                    <h3 data-lang-key="citrine-title">Citrine Stones</h3>
+                    <p data-lang-key="citrine-desc">Bask in the golden glow of our citrine collection, featuring warm yellow gems that radiate joy and positive energy.</p>
+                    <button class="learn-more" data-lang-key="learn-more">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="products-title">Finished Jewelry Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image flower-earrings"></div>
+                    <h3 data-lang-key="flower-earrings-title">Flower Earrings</h3>
+                    <p data-lang-key="flower-earrings-desc">Elegant floral-inspired earrings crafted with natural gemstones, perfect for adding grace to any occasion.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image cross"></div>
+                    <h3 data-lang-key="cross-title">Cross Pendant</h3>
+                    <p data-lang-key="cross-desc">Beautiful cross pendant featuring premium gemstones, symbolizing faith and spiritual elegance.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image heart-earrings"></div>
+                    <h3 data-lang-key="heart-earrings-title">Heart Earrings</h3>
+                    <p data-lang-key="heart-earrings-desc">Romantic heart-shaped earrings set with precious stones, expressing love and affection beautifully.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image f-ring"></div>
+                    <h3 data-lang-key="f-ring-title">Designer Ring</h3>
+                    <p data-lang-key="f-ring-desc">Sophisticated designer ring featuring exceptional craftsmanship and premium natural gemstones.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image silver-good-earring"></div>
+                    <h3 data-lang-key="silver-good-earring-title">Premium Silver Earrings</h3>
+                    <p data-lang-key="silver-good-earring-desc">Exquisite silver earrings adorned with carefully selected gemstones for timeless elegance.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image silver-earring"></div>
+                    <h3 data-lang-key="silver-earring-title">Classic Silver Earrings</h3>
+                    <p data-lang-key="silver-earring-desc">Classic silver earrings with natural stone accents, perfect for everyday sophistication.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image amethyst-strong-ring"></div>
+                    <h3 data-lang-key="amethyst-strong-ring-title">Amethyst Statement Ring</h3>
+                    <p data-lang-key="amethyst-strong-ring-desc">Bold amethyst ring featuring a striking purple stone in an elegant setting, perfect for making a statement.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image bluetopaz-ring"></div>
+                    <h3 data-lang-key="bluetopaz-ring-title">Blue Topaz Ring</h3>
+                    <p data-lang-key="bluetopaz-ring-desc">Stunning blue topaz ring with brilliant clarity and mesmerizing sky-blue color in premium setting.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image mixed-ring"></div>
+                    <h3 data-lang-key="mixed-ring-title">Multi-Stone Ring</h3>
+                    <p data-lang-key="mixed-ring-desc">Exquisite ring featuring multiple carefully selected gemstones in a harmonious and colorful design.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image ring"></div>
+                    <h3 data-lang-key="ring-title">Elegant Ring</h3>
+                    <p data-lang-key="ring-desc">Beautiful ring crafted with precision, featuring natural gemstones in a sophisticated setting.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image rings"></div>
+                    <h3 data-lang-key="rings-title">Ring Collection</h3>
+                    <p data-lang-key="rings-desc">Curated collection of premium rings featuring various gemstones and elegant designs for every taste.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image bracelets"></div>
+                    <h3 data-lang-key="bracelets-title">Gemstone Bracelets</h3>
+                    <p data-lang-key="bracelets-desc">Stunning bracelets adorned with natural gemstones, combining beauty and spiritual energy.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image amethyst-rings"></div>
+                    <h3 data-lang-key="amethyst-rings-title">Amethyst Ring Set</h3>
+                    <p data-lang-key="amethyst-rings-desc">Collection of amethyst rings showcasing the beautiful purple stone in various elegant settings.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image good-ring"></div>
+                    <h3 data-lang-key="good-ring-title">Premium Ring</h3>
+                    <p data-lang-key="good-ring-desc">High-quality ring featuring exceptional craftsmanship and carefully selected natural gemstones.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image earring"></div>
+                    <h3 data-lang-key="earring-title">Designer Earring</h3>
+                    <p data-lang-key="earring-desc">Unique designer earring featuring artistic design and premium gemstones for sophisticated style.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image earrings"></div>
+                    <h3 data-lang-key="earrings-title">Earring Collection</h3>
+                    <p data-lang-key="earrings-desc">Diverse collection of earrings featuring various gemstones and styles to complement any occasion.</p>
+                    <button class="product-button" data-lang-key="view-product">View Product</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 data-lang-key="about-title">About PANGEA GROUP LTD</h2>
+                <p data-lang-key="about-desc">
+                    For over two decades, PANGEA GROUP LTD has been a trusted name in the natural gemstone industry. 
+                    We specialize in sourcing, cutting, and distributing the finest quality gemstones from around the world. 
+                    Our commitment to authenticity, quality, and ethical sourcing has made us a preferred partner for 
+                    jewelers, collectors, and gemstone enthusiasts globally. Each stone in our collection is carefully 
+                    selected and certified to ensure you receive only the most exceptional natural treasures. We also 
+                    create beautiful finished jewelry pieces that showcase the natural beauty of our gemstones.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="contact-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">👨‍💼</div>
+                    <h3 data-lang-key="ceo-name">NSHUTINZIZA THIERRY</h3>
+                    <div class="position" data-lang-key="ceo-position">Chief Executive Officer</div>
+                    <div class="contact-info">
+                        <strong data-lang-key="contact-phone">Phone:</strong>
+                        <a href="tel:+250733724907" class="contact-link">+250 733 724 907</a>
+                        <br><br>
+                        <strong data-lang-key="contact-email">Email:</strong>
+                        <a href="mailto:nshutithy@gmail.com" class="contact-link">nshutithy@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">👨‍💼</div>
+                    <h3 data-lang-key="md-name">NKURUNZIZA GILBERT</h3>
+                    <div class="position" data-lang-key="md-position">Managing Director</div>
+                    <div class="contact-info">
+                        <strong data-lang-key="contact-phone">Phone:</strong>
+                        <a href="tel:+250788550906" class="contact-link">+250 788 550 906</a>
+                        <br><br>
+                        <strong data-lang-key="contact-email">Email:</strong>
+                        <a href="mailto:nkurunzizagil@gmail.com" class="contact-link">nkurunzizagil@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>PANGEA GROUP LTD</h3>
+            <p data-lang-key="footer-tagline">Your trusted partner for authentic natural gemstones and fine jewelry</p>
+            <div class="social-links">
+                <a href="mailto:nshutithy@gmail.com" class="social-link" title="Email">📧</a>
+                <a href="tel:+250733724907" class="social-link" title="Phone">📱</a>
+                <a href="#" class="social-link" title="Website">🌐</a>
+                <a href="#" class="social-link" title="Location">📍</a>
+            </div>
+            <p data-lang-key="footer-copyright">&copy; 2025 PANGEA GROUP LTD. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                'site-title': 'PANGEA GROUP LTD - Natural Gemstones & Jewelry',
+                'nav-home': 'Home',
+                'nav-gemstones': 'Gemstones',
+                'nav-products': 'Products',
+                'nav-about': 'About',
+                'nav-contact': 'Contact',
+                'hero-title': 'Natural Gemstones & Fine Jewelry',
+                'hero-subtitle': "Discover the Earth's Most Precious Treasures & Handcrafted Jewelry",
+                'hero-button': 'Explore Our Collection',
+                'gemstones-title': 'Our Precious Gemstones',
+                'products-title': 'Finished Jewelry Products',
+                'amethyst-title': 'Amethyst Stones',
+                'amethyst-desc': 'Known for their stunning purple hues and spiritual properties, our amethyst stones are carefully selected for their exceptional quality and beauty.',
+                'sapphire-title': 'Sapphire Stones',
+                'sapphire-desc': 'Experience the royal elegance of our premium sapphire collection, featuring brilliant blue gems that symbolize wisdom and nobility.',
+                'topaz-title': 'Blue Topaz Stones',
+                'topaz-desc': 'Discover the serene beauty of our blue topaz stones, known for their crystal clarity and mesmerizing sky-blue coloration.',
+                'tourmaline-title': 'Tourmaline Stones',
+                'tourmaline-desc': 'Explore our diverse tourmaline collection, featuring an incredible spectrum of colors that showcase nature\'s artistic brilliance.',
+                'peridot-title': 'Peridot Stones',
+                'peridot-desc': 'Embrace the vibrant green energy of our peridot stones, known as the gem of the sun for their brilliant olive-green sparkle.',
+                'citrine-title': 'Citrine Stones',
+                'citrine-desc': 'Bask in the golden glow of our citrine collection, featuring warm yellow gems that radiate joy and positive energy.',
+                'flower-earrings-title': 'Flower Earrings',
+                'flower-earrings-desc': 'Elegant floral-inspired earrings crafted with natural gemstones, perfect for adding grace to any occasion.',
+                'cross-title': 'Cross Pendant',
+                'cross-desc': 'Beautiful cross pendant featuring premium gemstones, symbolizing faith and spiritual elegance.',
+                'heart-earrings-title': 'Heart Earrings',
+                'heart-earrings-desc': 'Romantic heart-shaped earrings set with precious stones, expressing love and affection beautifully.',
+                'f-ring-title': 'Designer Ring',
+                'f-ring-desc': 'Sophisticated designer ring featuring exceptional craftsmanship and premium natural gemstones.',
+                'silver-good-earring-title': 'Premium Silver Earrings',
+                'silver-good-earring-desc': 'Exquisite silver earrings adorned with carefully selected gemstones for timeless elegance.',
+                'silver-earring-title': 'Classic Silver Earrings',
+                'silver-earring-desc': 'Classic silver earrings with natural stone accents, perfect for everyday sophistication.',
+                'amethyst-strong-ring-title': 'Amethyst Statement Ring',
+                'amethyst-strong-ring-desc': 'Bold amethyst ring featuring a striking purple stone in an elegant setting, perfect for making a statement.',
+                'bluetopaz-ring-title': 'Blue Topaz Ring',
+                'bluetopaz-ring-desc': 'Stunning blue topaz ring with brilliant clarity and mesmerizing sky-blue color in premium setting.',
+                'mixed-ring-title': 'Multi-Stone Ring',
+                'mixed-ring-desc': 'Exquisite ring featuring multiple carefully selected gemstones in a harmonious and colorful design.',
+                'ring-title': 'Elegant Ring',
+                'ring-desc': 'Beautiful ring crafted with precision, featuring natural gemstones in a sophisticated setting.',
+                'rings-title': 'Ring Collection',
+                'rings-desc': 'Curated collection of premium rings featuring various gemstones and elegant designs for every taste.',
+                'bracelets-title': 'Gemstone Bracelets',
+                'bracelets-desc': 'Stunning bracelets adorned with natural gemstones, combining beauty and spiritual energy.',
+                'amethyst-rings-title': 'Amethyst Ring Set',
+                'amethyst-rings-desc': 'Collection of amethyst rings showcasing the beautiful purple stone in various elegant settings.',
+                'good-ring-title': 'Premium Ring',
+                'good-ring-desc': 'High-quality ring featuring exceptional craftsmanship and carefully selected natural gemstones.',
+                'earring-title': 'Designer Earring',
+                'earring-desc': 'Unique designer earring featuring artistic design and premium gemstones for sophisticated style.',
+                'earrings-title': 'Earring Collection',
+                'earrings-desc': 'Diverse collection of earrings featuring various gemstones and styles to complement any occasion.',
+                'learn-more': 'Learn More',
+                'view-product': 'View Product',
+                'about-title': 'About PANGEA GROUP LTD',
+                'about-desc': 'For over two decades, PANGEA GROUP LTD has been a trusted name in the natural gemstone industry. We specialize in sourcing, cutting, and distributing the finest quality gemstones from around the world. Our commitment to authenticity, quality, and ethical sourcing has made us a preferred partner for jewelers, collectors, and gemstone enthusiasts globally. Each stone in our collection is carefully selected and certified to ensure you receive only the most exceptional natural treasures. We also create beautiful finished jewelry pieces that showcase the natural beauty of our gemstones.',
+                'contact-title': 'Contact Us',
+                'ceo-name': 'NSHUTINZIZA THIERRY',
+                'ceo-position': 'Chief Executive Officer',
+                'md-name': 'NKURUNZIZA GILBERT',
+                'md-position': 'Managing Director',
+                'contact-phone': 'Phone:',
+                'contact-email': 'Email:',
+                'footer-tagline': 'Your trusted partner for authentic natural gemstones and fine jewelry',
+                'footer-copyright': '© 2025 PANGEA GROUP LTD. All rights reserved.'
+            },
+            fr: {
+                'site-title': 'PANGEA GROUP LTD - Pierres Précieuses Naturelles et Bijoux',
+                'nav-home': 'Accueil',
+                'nav-gemstones': 'Pierres Précieuses',
+                'nav-products': 'Produits',
+                'nav-about': 'À Propos',
+                'nav-contact': 'Contact',
+                'hero-title': 'Pierres Précieuses Naturelles et Bijoux Fins',
+                'hero-subtitle': 'Découvrez les Trésors les Plus Précieux de la Terre et Bijoux Artisanaux',
+                'hero-button': 'Explorez Notre Collection',
+                'gemstones-title': 'Nos Pierres Précieuses',
+                'products-title': 'Produits de Bijouterie Finis',
+                'flower-earrings-title': 'Boucles d\'Oreilles Fleur',
+                'flower-earrings-desc': 'Élégantes boucles d\'oreilles d\'inspiration florale ornées de pierres précieuses naturelles.',
+                'cross-title': 'Pendentif Croix',
+                'cross-desc': 'Magnifique pendentif croix orné de pierres précieuses, symbolisant la foi et l\'élégance spirituelle.',
+                'heart-earrings-title': 'Boucles d\'Oreilles Cœur',
+                'heart-earrings-desc': 'Boucles d\'oreilles romantiques en forme de cœur serties de pierres précieuses.',
+                'view-product': 'Voir le Produit',
+                'about-desc': 'Depuis plus de deux décennies, PANGEA GROUP LTD est un nom de confiance dans l\'industrie des pierres précieuses naturelles. Nous nous spécialisons dans l\'approvisionnement, la taille et la distribution des pierres précieuses de la plus haute qualité du monde entier. Notre engagement envers l\'authenticité, la qualité et l\'approvisionnement éthique nous a rendus un partenaire privilégié pour les bijoutiers, collectionneurs et passionnés de pierres précieuses. Nous créons également de magnifiques bijoux finis qui mettent en valeur la beauté naturelle de nos pierres précieuses.',
+                'footer-tagline': 'Votre partenaire de confiance pour les pierres précieuses naturelles authentiques et bijoux fins'
+            },
+            rw: {
+                'site-title': 'PANGEA GROUP LTD - Amabuye y\'Agaciro Kamere n\'Imitako',
+                'nav-home': 'Ahabanza',
+                'nav-gemstones': 'Amabuye y\'Agaciro',
+                'nav-products': 'Ibicuruzwa',
+                'nav-about': 'Ibituranga',
+                'nav-contact': 'Duhamagare',
+                'hero-title': 'Amabuye y\'Agaciro Kamere n\'Imitako myiza',
+                'hero-subtitle': 'Menya Ubutunzi bw\'Isi Bukomeye n\'Imitako Ikozwe n\'Intege',
+                'hero-button': 'Reba Ikusanyirizo Ryacu',
+                'gemstones-title': 'Amabuye Yacu y\'Agaciro',
+                'products-title': 'Ibicuruzwa by\'Imitako Byarangiye',
+                'flower-earrings-title': 'Amacunga y\'Indabyo',
+                'flower-earrings-desc': 'Amacunga meza yubatswe indabyo akozwe n\'amabuye y\'agaciro kamere.',
+                'cross-title': 'Umusaraba',
+                'cross-desc': 'Umusaraba mwiza ufite amabuye y\'agaciro, uhagarariye kwizera n\'ubwiza bw\'umwuka.',
+                'heart-earrings-title': 'Amacunga y\'Umutima',
+                'heart-earrings-desc': 'Amacunga y\'urukundo mu buryo bw\'umutima afite amabuye y\'agaciro.',
+                'view-product': 'Reba Igicuruzwa',
+                'about-desc': 'Mu myaka irenga makumyabiri, PANGEA GROUP LTD yabaye izina ryizera mu nganda y\'amabuye y\'agaciro kamere. Tusobanuye mu gushaka, gukata, no gutanga amabuye y\'agaciro y\'ubwiza buhebuje ku isi yose. Ubwitange bwacu ku kwicuza, ubwiza, no gusaba mu buryo bwiza bitugize umunyangaga watoranijwe. Nanone turema imitako miza yerekana ubwiza bw\'amabuye yacu y\'agaciro.',
+                'footer-tagline': 'Umunyangaga wawe wizewe w\'amabuye y\'agaciro kamere y\'ukuri n\'imitako miza'
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function changeLanguage() {
+            const select = document.getElementById('languageSelect');
+            currentLanguage = select.value;
+            
+            // Update all elements with data-lang-key attribute
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[currentLanguage] && translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+            
+            // Update page title
+            document.title = translations[currentLanguage]['site-title'] || document.title;
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLanguage === 'rw' ? 'rw' : currentLanguage;
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(102, 126, 234, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Card hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.gemstone-card, .contact-card, .product-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.gemstone-card, .contact-card, .product-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // Add click effects to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = (e.clientX - e.target.offsetLeft - 25) + 'px';
+                ripple.style.top = (e.clientY - e.target.offsetTop - 25) + 'px';
+                ripple.style.width = ripple.style.height = '50px';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const navLinks = document.getElementById('navLinks');
+            if (window.innerWidth > 768) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Performance optimization: Throttle scroll events
+        let ticking = false;
+        function updateHeader() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(102, 126, 234, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                header.style.backdropFilter = 'none';
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
